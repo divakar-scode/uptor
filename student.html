@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Grades Tracker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+    h1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background: #eee;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 12px;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .add-btn { background: #4CAF50; color: white; }
+    .delete-btn { background: #f44336; color: white; }
+    .avg-btn { background: #2196F3; color: white; }
+  </style>
+</head>
+<body>
+  <h1>📘 Student Grades Tracker</h1>
+
+  <div>
+    <button class="add-btn" onclick="addStudent()">Add Student</button>
+    <button class="avg-btn" onclick="viewAverage()">View Average Grade</button>
+  </div>
+
+  <table id="gradesTable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Math</th>
+        <th>Science</th>
+        <th>English</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Sarah Johnson</td>
+        <td>85</td>
+        <td>78</td>
+        <td>82</td>
+        <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+      </tr>
+      <tr>
+        <td>Jake Miller</td>
+        <td>92</td>
+        <td>88</td>
+        <td>90</td>
+        <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+      </tr>
+      <tr>
+        <td>Emma Davis</td>
+        <td>74</td>
+        <td>81</td>
+        <td>79</td>
+        <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function addStudent() {
+      const name = prompt("Enter student name:");
+      const math = prompt("Enter Math grade:");
+      const science = prompt("Enter Science grade:");
+      const english = prompt("Enter English grade:");
+
+      if (name && math && science && english) {
+        const table = document.getElementById("gradesTable").getElementsByTagName("tbody")[0];
+        const newRow = table.insertRow();
+
+        newRow.innerHTML = `
+          <td>${name}</td>
+          <td>${math}</td>
+          <td>${science}</td>
+          <td>${english}</td>
+          <td><button class="delete-btn" onclick="deleteRow(this)">Delete</button></td>
+        `;
+      }
+    }
+
+    function deleteRow(button) {
+        if(confirm("Do you want to delete this record?")){
+            const row = button.parentNode.parentNode;
+            row.parentNode.removeChild(row);
+        }
+      
+    }
+
+    function viewAverage() {
+      const rows = document.querySelectorAll("#gradesTable tbody tr");
+      let total = 0, count = 0;
+
+      rows.forEach(row => {
+        const cells = row.querySelectorAll("td");
+        total += parseInt(cells[1].textContent) + parseInt(cells[2].textContent) + parseInt(cells[3].textContent);
+        count += 3;
+      });
+
+      if (count > 0) {
+        alert("Average Grade: " + (total / count).toFixed(2));
+      } else {
+        alert("No grades available.");
+      }
+    }
+  </script>
+</body>
+</html>

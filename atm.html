@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ATM Application</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #0a3d91;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .atm-container {
+      width: 1000px;
+      height: 560px;
+      background: #0d47a1;
+      padding: 30px 40px;
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .card-return {
+      font-size: 14px;
+      opacity: 0.8;
+      cursor: pointer;
+    }
+
+    /* Main Layout */
+    .main {
+      display: flex;
+      margin-top: 40px;
+    }
+
+    /* Left panel */
+    .info {
+      width: 30%;
+    }
+
+    .info p {
+      margin: 8px 0;
+      opacity: 0.85;
+    }
+
+    .name {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .balance {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    /* Right panel */
+    .actions {
+      width: 70%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 20px;
+    }
+
+    .btn {
+      background: #06b6f0;
+      color: #fff;
+      font-size: 22px;
+      border: none;
+      padding: 28px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .btn:hover {
+      background: #22c7ff;
+    }
+
+    .btn.disabled {
+      background: #1c4fa3;
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Quick Cash */
+    .quick-cash {
+      position: absolute;
+      bottom: 30px;
+      left: 40px;
+      right: 40px;
+      height: 60px;
+      background: #ff0a63;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .quick-cash span {
+      font-size: 18px;
+      font-weight: normal;
+    }
+
+    /* Alert */
+    .message {
+      position: absolute;
+      bottom: 110px;
+      left: 40px;
+      color: #ffeb3b;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="atm-container">
+    
+    <div class="header">
+      <h1>ATM</h1>
+      <div class="card-return">Card Return</div>
+    </div>
+
+    <div class="main">
+      <div class="info">
+        <p>Welcome</p>
+        <p class="name">Divakar</p>
+
+        <!-- <p>Account #1</p>
+        <p class="balance" id="checkingBalance">$1,000</p> -->
+
+        <p>Savings</p>
+        <p class="balance" id="savingsBalance">$500</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="getCash()">Get Cash</button>
+        <button class="btn" onclick="deposit()">Deposit</button>
+        <button class="btn" onclick="payment()">Payments</button>
+        <button class="btn" onclick="creditCard()">Credit Card</button>
+        <button class="btn" onclick="settings()">Account Settings</button>
+        <button class="btn disabled">Other</button>
+      </div>
+    </div>
+
+    <div class="message" id="message"></div>
+
+    <div class="quick-cash" onclick="quickCash()">
+      $70
+      <span>Quick Cash ➤</span>
+    </div>
+
+  </div>
+
+  <script>
+    let checking = 1000;
+    let savings = 500;
+
+    function updateUI() {
+      //document.getElementById('checkingBalance').innerText = `$${checking.toLocaleString()}`;
+      document.getElementById('savingsBalance').innerText = `$${savings.toLocaleString()}`;
+    }
+
+    function showMessage(text) {
+      document.getElementById('message').innerText = text;
+      setTimeout(() => {
+        document.getElementById('message').innerText = '';
+      }, 5000);
+    }
+
+    function getCash() {
+      let amount = prompt("Enter amount to withdraw:");
+      if(amount==null) {
+        showMessage("Withdrawal cancelled");
+      }
+      else{
+      amount = Number(amount);
+      if (amount > 0 && amount <= savings) {
+        savings -= amount;
+        updateUI();
+        showMessage(`Please collect $${amount}`);
+      } else {
+        updateUI();
+        showMessage(`Invalid amount or insufficient balance`);
+      }
+    }
+    }
+
+    function quickCash() {
+      if (savings >= 70) {
+        savings -= 70;
+        updateUI();
+        showMessage(`Quick Cash $70 dispensed`);
+      } else {
+        showMessage(`Insufficient balance`);
+      }
+    }
+
+    function deposit() {
+      let amount = prompt("Enter deposit amount:");
+      if(amount==null) {
+        showMessage("Deposit cancelled");
+      }
+      else{
+        if(isNaN(amount)) {
+          updateUI();
+          showMessage("Please enter a valid amount");
+          return;
+        }
+        else{
+      amount = Number(amount);
+      
+      if (amount > 0) {
+        savings += amount;
+        updateUI();
+        showMessage(`$${amount} deposited successfully`);
+      }
+    else {
+        showMessage(`Invalid amount entered`);
+      }
+    }
+  }}
+
+    function payment() {
+      showMessage("Payments feature coming soon");
+    }
+
+    function creditCard() {
+      showMessage("Credit Card services selected");
+    }
+
+    function settings() {
+      showMessage("Account settings opened");
+    }
+  </script>
+</body>
+</html>
