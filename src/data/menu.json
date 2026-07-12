@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "name": "Margherita Pizza",
+    "description": "Classic pizza with fresh mozzarella, basil, and tomato sauce",
+    "price": 12.99,
+    "image": "https://via.placeholder.com/250x200?text=Margherita+Pizza"
+  },
+  {
+    "id": 2,
+    "name": "Caesar Salad",
+    "description": "Fresh romaine lettuce with parmesan cheese and creamy Caesar dressing",
+    "price": 8.99,
+    "image": "https://via.placeholder.com/250x200?text=Caesar+Salad"
+  },
+  {
+    "id": 3,
+    "name": "Grilled Salmon",
+    "description": "Fresh salmon fillet with lemon butter sauce and seasonal vegetables",
+    "price": 18.99,
+    "image": "https://via.placeholder.com/250x200?text=Grilled+Salmon"
+  },
+  {
+    "id": 4,
+    "name": "Beef Burger",
+    "description": "Juicy beef patty with lettuce, tomato, onion, and special sauce",
+    "price": 10.99,
+    "image": "https://via.placeholder.com/250x200?text=Beef+Burger"
+  },
+  {
+    "id": 5,
+    "name": "Pasta Carbonara",
+    "description": "Creamy pasta with bacon, eggs, and parmesan cheese",
+    "price": 13.99,
+    "image": "https://via.placeholder.com/250x200?text=Pasta+Carbonara"
+  },
+  {
+    "id": 6,
+    "name": "Chocolate Cake",
+    "description": "Rich and moist chocolate cake with chocolate frosting",
+    "price": 6.99,
+    "image": "https://via.placeholder.com/250x200?text=Chocolate+Cake"
+  }
+]
